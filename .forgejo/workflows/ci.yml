@@ -12,14 +12,10 @@ jobs:
   build-and-validate:
     runs-on: docker
     container:
-      image: rust:1-bookworm
+      # Image avec node (requis par actions/checkout) + toolchain rust + python3.
+      image: ghcr.io/catthehacker/ubuntu:rust-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: dépendances (python3 pour le validateur)
-        run: |
-          apt-get update
-          apt-get install -y --no-install-recommends python3 curl
 
       - name: compiler (release)
         run: cargo build --release
